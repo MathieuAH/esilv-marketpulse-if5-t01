@@ -1,0 +1,18 @@
+{
+  "source": "OFFLINE_FIXTURE",
+  "note": "Deterministic offline sample dataset for testing only (NOT live market data).",
+  "series": {
+    "NASDAQ": [
+      {"date": "2026-01-02", "ticker": "NASDAQ", "open": 19000.0, "high": 19150.0, "low": 18950.0, "close": 19100.0, "volume": 1000000},
+      {"date": "2026-01-05", "ticker": "NASDAQ", "open": 19120.0, "high": 19280.0, "low": 19080.0, "close": 19250.0, "volume": 1050000}
+    ],
+    "MSFT": [
+      {"date": "2026-01-02", "ticker": "MSFT", "open": 420.0, "high": 425.0, "low": 418.0, "close": 424.0, "volume": 20000000},
+      {"date": "2026-01-05", "ticker": "MSFT", "open": 425.0, "high": 432.0, "low": 424.0, "close": 430.0, "volume": 21500000}
+    ],
+    "NVDA": [
+      {"date": "2026-01-02", "ticker": "NVDA", "open": 135.0, "high": 139.0, "low": 134.0, "close": 138.0, "volume": 45000000},
+      {"date": "2026-01-05", "ticker": "NVDA", "open": 139.0, "high": 144.0, "low": 138.5, "close": 143.0, "volume": 48000000}
+    ]
+  }
+}
