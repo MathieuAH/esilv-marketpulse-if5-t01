@@ -1,8 +1,7 @@
+import math
 from dataclasses import dataclass
 from datetime import date
-import math
 from typing import Any
-
 
 CANONICAL_KEYS = (
     "date",
@@ -48,14 +47,10 @@ def _validate_float(value: Any, field_name: str) -> float:
     try:
         number = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError(
-            f"Invalid numeric value for '{field_name}': {value}"
-        ) from exc
+        raise ValueError(f"Invalid numeric value for '{field_name}': {value}") from exc
 
     if not math.isfinite(number):
-        raise ValueError(
-            f"Non-finite value for '{field_name}': {value}"
-        )
+        raise ValueError(f"Non-finite value for '{field_name}': {value}")
 
     return number
 
@@ -66,9 +61,7 @@ def _validate_volume(value: Any) -> int:
     number = _validate_float(value, "volume")
 
     if not number.is_integer() or number < 0:
-        raise ValueError(
-            f"Volume must be a non-negative integer: {value}"
-        )
+        raise ValueError(f"Volume must be a non-negative integer: {value}")
 
     return int(number)
 
@@ -92,21 +85,16 @@ def normalize_records(
 
     normalized = []
 
-    required_fields = {
-        "date", "open", "high", "low", "close", "volume"
-    }
+    required_fields = {"date", "open", "high", "low", "close", "volume"}
 
     for index, row in enumerate(raw_rows):
-
         if not isinstance(row, dict):
             raise TypeError(f"Row {index} must be a dictionary")
 
         missing = required_fields - row.keys()
 
         if missing:
-            raise ValueError(
-                f"Missing fields in row {index}: {sorted(missing)}"
-            )
+            raise ValueError(f"Missing fields in row {index}: {sorted(missing)}")
 
         try:
             raw_date = row["date"]
@@ -118,9 +106,7 @@ def normalize_records(
             formatted_date = parsed_date.isoformat()
 
         except ValueError as exc:
-            raise ValueError(
-                f"Invalid date in row {index}: {row['date']}"
-            ) from exc
+            raise ValueError(f"Invalid date in row {index}: {row['date']}") from exc
 
         bar = CanonicalBar(
             date=formatted_date,

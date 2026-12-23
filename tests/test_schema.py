@@ -1,6 +1,6 @@
 import pytest
 
-from data.schema import normalize_records, CANONICAL_KEYS
+from data.schema import CANONICAL_KEYS, normalize_records
 
 
 def valid_row():
