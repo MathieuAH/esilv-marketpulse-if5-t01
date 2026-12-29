@@ -1,33 +1,93 @@
-# Cahier des charges initial — MarketPulse
+# Initial Project Specifications — MarketPulse
 
-## Équipe et rôles
-- Dépôt : `https://github.com/MathieuAH/esilv-marketpulse-if5-t01`
-- Membres : Lucas (`Luc4sESILV`), Mathieu, Cyril, William
-- Statut de validation : En attente de validation instructeur
+## 1. Team and Roles
 
-## Question financière
-Comparer deux instruments financiers distincts à un indice de référence commun sur une période identique afin d'évaluer la performance relative et la résilience face au marché.
+- **GitHub repository:** https://github.com/MathieuAH/esilv-marketpulse-if5-t01
+- **Team members:** Lucas (`Luc4sESILV`), Mathieu (`MathieuAH`), Cyril (`Cyril447`), and William (`Willi974`).
+- **Validation status:** Pending instructor approval.
 
-## Univers et tickers
-- Indice de référence : `[S&P 500 / NASDAQ / CAC 40]`
-- Instrument A : `[Ticker hors AAPL]`
-- Instrument B : `[Ticker hors AAPL]`
-- Source principale : Yahoo Finance (`yfinance`) ; Bloomberg soumis aux accès autorisés (`LIVE` ou `APPROVED_SAMPLE`)
+## 2. Financial Objective
 
-## Période, fréquence et données manquantes
-- Historique cible : 1 an, fréquence journalière (`1d`)
-- Alignement strict sur les dates communes ; exclusions/messages explicites si données manquantes ou indisponibles
+Compare two distinct financial instruments against a common benchmark index over the same period in order to assess their relative performance and resilience to market movements.
 
-## KPI, graphiques et interactions
-- KPI : rendements cumulés, écarts de performance vs benchmark (points de pourcentage)
-- Graphique : comparaison normalisée Base 100
-- Interactions : sélection de séries/métriques et gestion explicite des erreurs
+## 3. Investment Universe and Tickers
 
-## Backlog et gouvernance Git
-- Branchement : `feature/issue-<N>-<slug>` depuis `main`
-- PR liée à l'Issue (`Closes #<N>`), revue obligatoire par un membre distinct avant merge
+- **Benchmark index:** CAC 40.
+- **Instrument A:** BNP.
+- **Instrument B:** Société Générale.
+- **Scope rule:** `AAPL` is excluded from the final project instruments.
+- **Primary data source:** Yahoo Finance through `yfinance`.
+- **Additional data source:** Bloomberg, subject to authorized access (`LIVE` or `APPROVED_SAMPLE`).
 
-## Reproductibilité et risques
-- Installation : `python3 -m venv .venv && source .venv/bin/activate && python -m pip install -r requirements.txt`
-- Contrôles : `ruff check .`, `ruff format --check .`, `pytest -q`
-- Risques : indisponibilité fournisseur externe (fallback cache/fixture hors ligne), secrets interdits dans Git
+Data must be identified according to its origin:
+
+- `LIVE`: data retrieved directly from a data provider.
+- `APPROVED_SAMPLE`: approved sample data used for testing.
+
+Test samples must not be presented as LIVE data acquisitions. Note that `data/sample/offline_fixture.json` uses `NASDAQ`, `MSFT`, and `NVDA` solely as a non-live sample dataset for deterministic offline testing.
+
+## 4. Historical Period, Frequency and Missing Data
+
+- **Target historical period:** one year.
+- **Frequency:** daily (`1d`).
+- **Alignment:** strict alignment using dates common to all three time series.
+- **Missing data:** explicit exclusions or error messages whenever data is missing or unavailable.
+
+The objective is to ensure consistent comparisons between both financial instruments and their benchmark index.
+
+## 5. KPIs, Charts and Interactions
+
+### Key Performance Indicators
+
+- Cumulative returns for all three time series.
+- Performance differences relative to the benchmark, expressed in percentage points.
+
+### Visualization
+
+- Base-100 normalized performance comparison chart.
+
+### Interactions
+
+- Selection of time series and performance metrics.
+- Explicit handling of errors and unavailable data.
+
+## 6. Backlog and Git Governance
+
+- Branch naming convention: `feature/issue-<N>-<slug>`.
+- Feature branches must be created from an up-to-date `main` branch.
+- Every Pull Request must be linked to its corresponding Issue using `Closes #<N>`.
+- A code review by a different team member is mandatory before merging.
+- Features are integrated into `main` only after approval and passing automated checks.
+
+## 7. Reproducibility and Risks
+
+### Installation
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Code Quality and Testing
+
+```bash
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+### Application Launch
+
+```bash
+chmod +x scripts/run.sh
+./scripts/run.sh
+```
+
+### Identified Risks
+
+- Temporary unavailability of the external data provider.
+- Missing data or incomplete historical records.
+- Dependence on authorized access to Bloomberg.
+- Use of a cache or offline sample datasets as fallback solutions.
+- Secrets, credentials, and unauthorized raw data must not be committed to the Git repository.
