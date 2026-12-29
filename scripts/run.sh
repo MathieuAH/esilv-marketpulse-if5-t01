@@ -32,4 +32,4 @@ pytest -q
 
 # Launch the MarketPulse CLI (offline comparison snapshot)
 echo "=== Running MarketPulse CLI ==="
-python src/main.py
+PYTHONPATH=src python src/app/dashboard.py

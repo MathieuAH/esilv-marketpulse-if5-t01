@@ -68,13 +68,7 @@ chmod +x scripts/run.sh
 
 The script moves to the repository root, creates `.venv` if missing, activates it, installs `requirements.txt`, runs `ruff check .`, `ruff format --check .`, and `pytest -q`, then executes `python src/main.py`. Because `set -euo pipefail` is enabled, execution stops immediately if any step fails.
 
-### Manual CLI execution
-
-```bash
-python src/main.py
-```
-
-### Interactive Dash dashboard (optional)
+### Interactive Dash dashboard
 
 ```bash
 PYTHONPATH=src python src/app/dashboard.py
