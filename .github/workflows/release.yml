@@ -1,0 +1,49 @@
+name: Automated Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marketpulse-release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Run CI before release
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Create semantic version tag
+    needs: ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Calculate next version
+        id: version
+        shell: bash
+        run: |
+          NEXT_VERSION=$(bash scripts/next_version.sh)
+          echo "next_version=$NEXT_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push annotated tag
+        if: steps.version.outputs.next_version != ''
+        shell: bash
+        env:
+          NEXT_VERSION: ${{ steps.version.outputs.next_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag -a "$NEXT_VERSION" -m "Release $NEXT_VERSION"
+          git push origin "$NEXT_VERSION"
